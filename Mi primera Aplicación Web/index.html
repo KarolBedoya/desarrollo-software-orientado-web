@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Préstamos de Libros</title> <!--Pestaña del navegador-->
+</head>
+
+<body>
+  <h1>Registro de Préstamos de Libros</h1> <!--Título principal-->
+  <form id="prestamoForm">
+    <label for="nombre">Nombre del Estudiante:</label> <!--Campo de texto 1-->
+    <input type="text" id="nombre" name="nombre" required><br><br>
+
+    <label for="titulo">Título del Libro:</label><!--Campo de texto 2-->
+    <input type="text" id="titulo" name="titulo" required><br><br>
+
+    <label for="fecha_prestamo">Fecha de Préstamo:</label> <!--Selector de fecha 1-->
+    <input type="date" id="fecha_prestamo" name="fecha_prestamo" required><br><br>
+    <label for="fecha_devolucion">Fecha de Devolución:</label> <!--Selector de fecha 2-->
+    <input type="date" id="fecha_devolucion" name="fecha_devolucion" required><br><br>
+
+    <input type="button" value="Registrar Préstamo" onclick="registrarPrestamo()"> <!--Botón de envío-->
+  </form>
+  <div id="mensaje"></div> <!--Área de mensaje-->
+  <script src="conexion.js"></script>
+</body>
+
+</html>
