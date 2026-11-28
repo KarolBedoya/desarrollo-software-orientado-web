@@ -1,0 +1,32 @@
+{
+  "name": "sistema-prestamos-biblioteca",
+  "version": "1.0.0",
+  "description": "Aplicación web para registro de préstamos de libros - UNIMINUTO Semana 6",
+  "keywords": [
+    "uniminuto",
+    "web",
+    "express",
+    "mysql",
+    "html",
+    "javascript"
+  ],
+  "homepage": "https://github.com/KarolBedoya/desarrollo-software-orientado-web#readme",
+  "bugs": {
+    "url": "https://github.com/KarolBedoya/desarrollo-software-orientado-web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KarolBedoya/desarrollo-software-orientado-web.git"
+  },
+  "license": "ISC",
+  "author": "KarolBedoya",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mysql2": "^3.24.6"
+  }
+}
