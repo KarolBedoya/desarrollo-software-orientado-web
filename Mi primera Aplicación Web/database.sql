@@ -14,8 +14,14 @@ CREATE TABLE IF NOT EXISTS prestamos (
     nombre VARCHAR(150) NOT NULL,
     titulo VARCHAR(200) NOT NULL,
     fecha_prestamo DATE NOT NULL,
-    fecha_devolucion DATE NOT NULL,
+    fecha_devolucion DATE NOT NULL
 );
+
+-- Crear un usuario dedicado con permisos mínimos sobre la base de datos 'biblioteca'
+-- (Reemplaza 'tu_contrasena_segura' por la misma contraseña configurada en el archivo .env)
+CREATE USER IF NOT EXISTS 'biblioteca_app'@'localhost' IDENTIFIED BY 'tu_contrasena_segura';
+GRANT SELECT, INSERT ON biblioteca.* TO 'biblioteca_app'@'localhost';
+FLUSH PRIVILEGES;
 
 -- Inserción de prueba (opcional)
 INSERT INTO prestamos (nombre, titulo, fecha_prestamo, fecha_devolucion)

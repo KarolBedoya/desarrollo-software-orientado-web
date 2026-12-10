@@ -1,28 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro de Préstamos de Libros</title> <!--Pestaña del navegador-->
+  <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 
 <body>
-  <h1>Registro de Préstamos de Libros</h1> <!--Título principal-->
-  <form id="prestamoForm">
-    <label for="nombre">Nombre del Estudiante:</label> <!--Campo de texto 1-->
-    <input type="text" id="nombre" name="nombre" required><br><br>
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <span class="insignia-superior">Biblioteca Universitaria</span>
+      <h1>Registro de Préstamos de Libros</h1> <!--Título principal-->
+      <p class="subtitulo">Registra nuevos préstamos y consulta el historial en tiempo real</p>
+    </div>
+  </header>
 
-    <label for="titulo">Título del Libro:</label><!--Campo de texto 2-->
-    <input type="text" id="titulo" name="titulo" required><br><br>
+  <main class="contenedor-principal">
+    <!-- Sección del formulario de registro -->
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <form id="prestamoForm">
+        <h2 id="titulo-formulario" class="titulo-seccion">Nuevo préstamo</h2>
 
-    <label for="fecha_prestamo">Fecha de Préstamo:</label> <!--Selector de fecha 1-->
-    <input type="date" id="fecha_prestamo" name="fecha_prestamo" required><br><br>
-    <label for="fecha_devolucion">Fecha de Devolución:</label> <!--Selector de fecha 2-->
-    <input type="date" id="fecha_devolucion" name="fecha_devolucion" required><br><br>
+        <div class="grupo-campo">
+          <label for="nombre">Nombre del Estudiante:</label> <!--Campo de texto 1-->
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Karol Bedoya" required>
+        </div>
 
-    <input type="button" value="Registrar Préstamo" onclick="registrarPrestamo()"> <!--Botón de envío-->
-  </form>
-  <div id="mensaje"></div> <!--Área de mensaje-->
+        <div class="grupo-campo">
+          <label for="titulo">Título del Libro:</label> <!--Campo de texto 2-->
+          <input type="text" id="titulo" name="titulo" placeholder="Ej. Cien Años de Soledad" required>
+        </div>
+
+        <div class="grupo-fechas">
+          <div class="grupo-campo">
+            <label for="fecha_prestamo">Fecha de Préstamo:</label> <!--Selector de fecha 1-->
+            <input type="date" id="fecha_prestamo" name="fecha_prestamo" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="fecha_devolucion">Fecha de Devolución:</label> <!--Selector de fecha 2-->
+            <input type="date" id="fecha_devolucion" name="fecha_devolucion" required>
+          </div>
+        </div>
+
+        <input type="submit" value="Registrar Préstamo"> <!--Botón de envío-->
+
+        <div id="mensaje" role="status" aria-live="polite"></div> <!--Área de mensaje-->
+      </form>
+    </section>
+
+    <!-- Sección del listado de préstamos registrados (GET /api/prestamos) -->
+    <section class="panel tarjeta-listado" aria-labelledby="titulo-listado">
+      <h2 id="titulo-listado" class="titulo-seccion">
+        <span>Préstamos registrados</span>
+        <span id="contadorPrestamos" class="contador">0 registros</span>
+      </h2>
+
+      <div class="barra-herramientas">
+        <input
+          type="search"
+          id="buscadorPrestamos"
+          placeholder="Buscar por estudiante o título del libro..."
+          aria-label="Buscar préstamos por estudiante o título"
+        >
+        <button type="button" id="btnActualizar" class="btn-secundario">Actualizar</button>
+      </div>
+
+      <div class="tabla-wrapper">
+        <table class="tabla-prestamos">
+          <thead>
+            <tr>
+              <th>Estudiante</th>
+              <th>Título del Libro</th>
+              <th>Préstamo</th>
+              <th>Devolución</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPrestamosBody">
+            <tr>
+              <td colspan="5" class="celda-vacia">Cargando préstamos registrados...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    Desarrollo de Software Orientado a la Web &mdash; Sistema de Gestión de Préstamos
+  </footer>
+
   <script src="conexion.js"></script>
 </body>
 
